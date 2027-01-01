@@ -1,0 +1,24 @@
+{
+  "name": "craypilot",
+  "version": "1.0.0",
+  "description": "CrayPilot SDK - 非侵入式网站导航AI",
+  "main": "index.js",
+  "directories": {
+    "example": "examples"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild sdk-src/index.js --bundle --outfile=sdk/crayfish-sdk.js --format=iife --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/zeng-huaibin/cray-pilot.git"
+  },
+  "keywords": ["ai", "assistant", "web-automation", "sdk"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

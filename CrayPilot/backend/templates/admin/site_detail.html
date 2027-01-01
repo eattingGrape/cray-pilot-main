@@ -1,0 +1,51 @@
+<!--
+    文件名: site_detail.html
+    用途: 编辑/查看单个站点的地图数据
+    说明: 支持修改站点名称，并可编辑 pages_json 数组（JSON格式）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑地图 - {{ site.domain }}</title>
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/admin/css/admin-layout.css">
+    <link rel="stylesheet" href="/static/admin/css/components.css">
+    <link rel="stylesheet" href="/static/admin/css/responsive.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>✏️ 编辑站点地图</h1>
+            <div class="header-actions">
+                <a href="{{ url_for('admin.site_list') }}" class="btn-secondary">← 返回列表</a>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="detail-card">
+                <h2>{{ site.domain }}</h2>
+                <form method="post">
+                    <div class="form-group">
+                        <label for="name">站点名称（可选）</label>
+                        <input type="text" id="name" name="name" value="{{ site.name or '' }}" placeholder="例如：龙腾大学">
+                    </div>
+                    <div class="form-group">
+                        <label for="pages_json">页面地图 (JSON 数组)</label>
+                        <textarea id="pages_json" name="pages_json" rows="20" class="json-editor">{{ site.pages_json | tojson(indent=2) }}</textarea>
+                        <small>格式: [{"url": "/path", "title": "标题", "keywords": ["关键词1","关键词2"]}]</small>
+                    </div>
+                    {% if error %}
+                    <div class="error-message">{{ error }}</div>
+                    {% endif %}
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">保存修改</button>
+                        <a href="{{ url_for('admin.site_list') }}" class="btn-secondary">取消</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

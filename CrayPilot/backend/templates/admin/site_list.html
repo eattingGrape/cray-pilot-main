@@ -1,0 +1,67 @@
+<!--
+    文件名: site_list.html
+    用途: 管理后台站点列表页
+    说明: 展示所有已上传地图的站点，支持详情/编辑、删除操作
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>站点地图管理</title>
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/admin/css/admin-layout.css">
+    <link rel="stylesheet" href="/static/admin/css/components.css">
+    <link rel="stylesheet" href="/static/admin/css/responsive.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>🦞 小龙虾助手 · 站点地图管理</h1>
+            <div class="header-actions">
+                <a href="{{ url_for('admin.upload') }}" class="btn-secondary">+ 上传新地图</a>
+                <a href="{{ url_for('admin.logout') }}" class="btn-outline">退出登录</a>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            {% if sites %}
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>域名</th>
+                            <th>站点名称</th>
+                            <th>最后更新</th>
+                            <th width="150">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for site in sites %}
+                        <tr>
+                            <td>{{ site.id }}</td>
+                            <td><code>{{ site.domain }}</code></td>
+                            <td>{{ site.name or '-' }}</td>
+                            <td>{{ site.updated_at }}</td>
+                            <td class="actions">
+                                <a href="{{ url_for('admin.site_detail', site_id=site.id) }}" class="btn-sm">详情/编辑</a>
+                                <form method="post" action="{{ url_for('admin.delete_site_route', site_id=site.id) }}" style="display:inline;" onsubmit="return confirm('确定删除该站点吗？删除后地图将不可恢复。')">
+                                    <button type="submit" class="btn-sm btn-danger">删除</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>暂无站点地图数据</p>
+                <a href="{{ url_for('admin.upload') }}" class="btn-primary">去上传第一个地图</a>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

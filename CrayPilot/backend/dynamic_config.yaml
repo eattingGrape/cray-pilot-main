@@ -1,0 +1,23 @@
+# 小龙虾助手动态配置文件
+# 修改后无需重启后端，5秒内自动生效
+# 可通过管理后台「动态配置」页面进行可视化编辑
+
+# 允许跨域请求的源（前端页面所在域名:端口）
+ALLOWED_ORIGINS:
+  - "http://localhost:5500"
+  - "http://127.0.0.1:5500"
+
+# 前后端共享密钥，必须与前端 SDK 配置一致
+API_SECRET: "yzzx6688"
+
+# 是否启用 API 密钥验证
+ENABLE_API_SECRET: true
+
+# 运行模式：full（完全控制） 或 navigation_only（仅导航）
+MODE: "navigation_only"
+
+# 导航模式下禁止用户指令中包含的关键词（使用紧凑数组写法）
+NAVIGATION_FORBIDDEN_KEYWORDS: ["填写","输入","提交","登录","注册","设置","修改","删除","上传","保存"]
+
+# 是否开启登入地图管理后台
+UPLOAD_ENABLED: false
